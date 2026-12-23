@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeryüzünden Göğe Yükselen Kandiller – Etkileşimli Video</title>
+<meta name="claude:search" content="Dokuzuncu sınıf öğrencileri için etkileşimli bir eğitim videosu: 26 sahnelik Bi'rimaûne hikâyesi her sahnenin sonunda durur ve Kunut 1 ile Kunut 2 dualarının anlamlarına dair bağlam temelli bir soru sorar. Öğrenci cevaplar, geri bildirim alır ve sonunda puanını ve kavram özetini görür. Gece mavisi-yeşil zemin üzerinde kandil sarısı vurgularla tasarlanmış bir video oynatıcı ve soru paneli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0c2427);--sf:light-dark(#ffffff,#123236);--ink:light-dark(#12282b,#eef3f1);--mut:light-dark(#4d6366,#a9bfbd);--ln:light-dark(#d8dfdc,#24494d);--acc:#e9b23c;--acc2:light-dark(#8a5a00,#f3c868);--ok:light-dark(#1f7a4a,#5fd39a);--no:light-dark(#b3261e,#ff8a80);--deep:#0c2427}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+.ar{font-family:"Scheherazade New","Traditional Arabic",serif;direction:rtl;font-size:1.45em;line-height:1.9}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep);color:#eef3f1;padding:20px 16px 18px}
+header .w{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(26px,4vw,42px)}
+header p{margin:4px 0 0;color:#a9bfbd;font-size:15px}
+#skor{font-weight:800;font-size:15px;color:var(--acc);white-space:nowrap}
+</style>
+<header><div class="w">
+ <div><h1>Yeryüzünden Göğe Yükselen Kandiller</h1>
+ <p>Bi'rimaûne'den Kunut dualarına · Kur'an-ı Kerim 9. sınıf · Etkileşimli video</p></div>
+ <div id="skor">Puan: 0 / 0</div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px 16px 40px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main{grid-template-columns:minmax(0,1fr) 300px}}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 12px 40px rgb(0 0 0/.25)}
+video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
+.cap{position:absolute;left:0;right:0;top:0;padding:10px 14px;background:linear-gradient(rgb(0 0 0/.6),transparent);color:#fff;font-size:14px;font-weight:600;pointer-events:none}
+.bar{height:6px;background:var(--ln);border-radius:3px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.ctl button{border:1px solid var(--ln);background:var(--sf);color:var(--ink);padding:8px 14px;font-weight:600}
+.ctl .t{margin-left:auto;color:var(--mut);font-size:14px}
+</style>
+<main>
+<section>
+ <div class="stage" id="stage">
+  <video id="vid" playsinline preload="auto" poster="poster.jpg"></video>
+  <div class="cap" id="cap"></div>
+  <div class="ov" id="ov"></div>
+ </div>
+ <div class="bar"><i id="prog"></i></div>
+ <div class="ctl">
+  <button id="bPlay" type="button">Oynat / Duraklat</button>
+  <button id="bRe" type="button">Sahneyi baştan izle</button>
+  <button id="bQ" type="button">Soruya geç</button>
+  <button id="bSkip" type="button" hidden>Girişi geç</button>
+  <span class="t" id="tim"></span>
+ </div>
+</section>
+
+<style>
+aside h2{font-size:22px;margin-bottom:10px}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:560px;overflow:auto}
+#list button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;border:1px solid transparent;background:none;color:var(--ink);padding:6px 8px;font-size:14px}
+#list button[disabled]{opacity:.45;cursor:default}
+#list button.on{background:var(--sf);border-color:var(--acc)}
+#list b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:var(--ln);color:var(--ink)}
+#list .d b{background:var(--ok);color:#fff}#list .x b{background:var(--no);color:#fff}
+.lg{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-top:10px;flex-wrap:wrap}
+.lg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
+</style>
+<aside>
+ <h2>Sahneler</h2>
+ <ol id="list"></ol>
+ <div class="lg"><span style="--c:var(--ok)">Doğru</span><span style="--c:var(--no)">Yanlış</span><span style="--c:var(--ln)">Henüz değil</span></div>
+</aside>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:clamp(8px,2.5vw,28px);background:rgb(6 22 24/.78);backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.card{background:var(--sf);color:var(--ink);border-radius:14px;width:min(820px,100%);max-height:100%;overflow:auto;padding:clamp(14px,2.5vw,26px);border-top:5px solid var(--acc)}
+.tag{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);font-weight:600}
+.tag em{font-style:normal;color:var(--acc2)}
+.bag{margin:8px 0 4px;color:var(--mut);font-size:15px;border-left:3px solid var(--acc);padding-left:10px}
+.card h3{font-family:"Nunito Sans",sans-serif;font-weight:800;font-size:clamp(17px,2vw,20px);line-height:1.35;margin:10px 0}
+.card .ar.q{text-align:center;margin:4px 0 8px;color:var(--acc2)}
+.opts{display:grid;gap:8px}
+.opts button{border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);text-align:left;padding:10px 14px;line-height:1.4}
+.opts button.ar{text-align:right;font-size:1.35em;line-height:1.7;padding:6px 14px}
+.opts button:hover:not([disabled]){border-color:var(--acc)}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opts button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--bg))}
+.opts button.pk{border-color:var(--acc);opacity:.55}
+.opts button[disabled]{cursor:default}
+.seq{min-height:48px;border:1.5px dashed var(--ln);border-radius:10px;padding:6px 10px;margin-bottom:10px;display:grid;gap:2px}
+.seq div{font-family:"Scheherazade New",serif;direction:rtl;font-size:1.3em}
+.seq div::before{content:attr(data-n)". ";font-family:"Nunito Sans";font-size:.7em;color:var(--mut)}
+.seq:empty::before{content:"Seçtiğin cümleler burada sırayla görünür.";color:var(--mut);font-size:14px}
+textarea{width:100%;min-height:96px;font:16px/1.5 inherit;font-family:inherit;padding:10px;border-radius:10px;border:1.5px solid var(--ln);background:var(--bg);color:var(--ink)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg);display:none}
+.fb.on{display:block}
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.act{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.act button{border:0;padding:10px 20px;font-weight:800;background:var(--acc);color:#1b1300}
+.act button.g{background:none;border:1px solid var(--ln);color:var(--ink);font-weight:600}
+.big{text-align:center}
+.big h2{font-size:clamp(26px,4vw,40px);margin:6px 0}
+.big .n{font-size:clamp(44px,8vw,72px);font-family:Marcellus,serif;color:var(--acc2);line-height:1}
+.rows{display:grid;gap:6px;margin:16px 0;text-align:left}
+.rows div{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.rows i{display:block;height:12px;border-radius:6px;background:var(--acc)}
+.rows s{text-decoration:none;display:block;background:var(--ln);border-radius:6px}
+.miss{font-size:14px;color:var(--mut);text-align:left}
+</style>
+
+<style>
+footer{max-width:1240px;margin:auto;padding:0 16px 40px;color:var(--mut);font-size:14px}
+footer h2{font-size:22px;color:var(--ink);margin-bottom:8px}
+footer ul{margin:0;padding-left:20px}
+</style>
+<footer>
+ <h2>Öğretmen notu</h2>
+ <ul>
+  <li>Video her sahnenin sonunda durur; öğrenci soruyu cevaplamadan sonraki sahneye geçemez. İzlenen sahnelere listeden geri dönülebilir.</li>
+  <li>Sorular KK.9.4.1 (namaz dualarının anlamlarını yorumlama) ve KK.9.4.2 (ezbere okuma) kazanımlarına göre yazıldı; anlamlar ders dokümanındaki Kunut 1 ve Kunut 2 meallerinden alındı.</li>
+  <li>Her soruda ilk cevap puanlanır. 19. ve 20. sahnelerde sıralama etkinliği, son sahnede puanlanmayan bir yansıtma sorusu vardır. İlerleme bu tarayıcıda saklanır.</li>
+ </ul>
+</footer>
+
+<script src="sorular.js"></script>
+<script>
+{
+const T=[33,14,23,27,22,25,18,20,21,16,21,27,29,23,25,27,40,24,31,32,29,37,44,44,52,49];
+const S=window.SAHNELER;
+const $=id=>document.getElementById(id);
+const vid=$('vid'),ov=$('ov'),list=$('list');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kandiller-etkilesimli-v1';
+let st={cur:0,max:0,ans:{}};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.ans)st=r}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const graded=[];S.forEach((sc,i)=>sc.q.forEach((q,j)=>{if(q.t!=='open')graded.push(i+'-'+j)}));
+let qi=0,asking=false;
+
+function shuffle(a,seed){a=a.slice();let x=seed*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const r=Math.floor(x/233280*(i+1));[a[i],a[r]]=[a[r],a[i]]}return a}
+
+function score(){let c=0,n=0;for(const k of graded){if(k in st.ans){n++;if(st.ans[k].ok)c++}}$('skor').textContent=`Puan: ${c} / ${n}`;return{c,n}}
+
+function sceneState(i){const ks=S[i].q.map((q,j)=>i+'-'+j).filter(k=>graded.includes(k));if(!ks.every(k=>k in st.ans))return'';return ks.every(k=>st.ans[k].ok)?'d':'x'}
+
+function renderList(){
+ list.innerHTML=S.map((sc,i)=>`<li><button type="button" data-i="${i}" class="${i===st.cur?'on ':''}${sceneState(i)}" ${i>st.max?'disabled':''}><b>${i+1}</b><span>${esc(sc.ad)}</span></button></li>`).join('');
+}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;load(+b.dataset.i,true)});
+
+function load(i,play){
+ st.cur=i;save();asking=false;ov.className='ov';
+ vid.src=`v/s${String(i+1).padStart(2,'0')}.mp4`;
+ $('cap').textContent=`Sahne ${i+1} / 26 · ${S[i].ad}`;
+ renderList();
+ if(play){const p=vid.play();if(p)p.catch(()=>{})}
+}
+
+vid.addEventListener('timeupdate',()=>{
+ const d=vid.duration||(intro?10:T[st.cur]);$('prog').style.width=(vid.currentTime/d*100)+'%';
+ const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ $('tim').textContent=`${f(vid.currentTime)} / ${f(d)}`;
+});
+let intro=false;
+function playIntro(){intro=true;asking=false;ov.className='ov';vid.src='v/intro.mp4';$('cap').textContent='Giriş';$('bSkip').hidden=false;vid.play().catch(()=>{})}
+function endIntro(){intro=false;$('bSkip').hidden=true;load(st.cur,true)}
+vid.addEventListener('ended',()=>intro?endIntro():ask(0));
+$('bPlay').onclick=()=>{if(asking)return;vid.paused?vid.play().catch(()=>{}):vid.pause()};
+$('bRe').onclick=()=>{if(intro)return;ov.className='ov';asking=false;vid.currentTime=0;vid.play().catch(()=>{})};
+$('bQ').onclick=()=>{if(intro)return;vid.pause();ask(0)};
+$('bSkip').onclick=()=>{vid.pause();endIntro()};
+
+function ask(j){
+ qi=j;asking=true;vid.pause();
+ const i=st.cur,q=S[i].q[j],key=i+'-'+j,prev=st.ans[key];
+ const kn={K1:'Kunut 1',K2:'Kunut 2',G:'Kunut duaları'}[q.k];
+ let body='';
+ if(q.t==='mc'){
+  const ord=shuffle(q.o.map((_,x)=>x),i*7+j+3);
+  body=`<div class="opts">${ord.map(x=>`<button type="button" data-x="${x}" class="${q.ar_o?'ar':''}">${esc(q.o[x])}</button>`).join('')}</div>`;
+ }else if(q.t==='order'){
+  const ord=shuffle(q.o.map((_,x)=>x),i*11+5);
+  body=`<div class="seq" id="seq"></div><div class="opts">${ord.map(x=>`<button type="button" data-x="${x}" class="ar">${esc(q.o[x])}</button>`).join('')}</div>`;
+ }else{
+  body=`<textarea id="txt" placeholder="Cevabını buraya yaz…">${esc(prev?prev.txt||'':'')}</textarea>`;
+ }
+ const nq=S[i].q.length;
+ ov.innerHTML=`<div class="card" role="dialog" aria-label="Sahne ${i+1} sorusu">
+  <div class="tag"><span>Sahne ${i+1}${nq>1?` · Soru ${j+1}/${nq}`:''}</span><em>${kn} · ${esc(q.kav)}</em><span>${q.kz}</span></div>
+  <div class="bag">${esc(q.bag)}</div>
+  <h3>${esc(q.s)}</h3>
+  ${q.ar?`<div class="ar q">${esc(q.ar)}</div>`:''}
+  ${body}
+  <div class="fb" id="fb"></div>
+  <div class="act"><button type="button" class="g" id="aRe">Sahneyi tekrar izle</button>${q.t==='order'?'<button type="button" class="g" id="aClr">Temizle</button><button type="button" id="aChk">Kontrol et</button>':''}${q.t==='open'?'<button type="button" id="aChk">Örnek cevabı gör</button>':''}<button type="button" id="aNext" style="display:none">${j+1<nq?'Sonraki soru':(i<25?'Sonraki sahne':'Sonucu gör')}</button></div>
+ </div>`;
+ ov.className='ov on';
+ const opts=ov.querySelectorAll('.opts button'),fb=$('fb'),nx=$('aNext');
+ const done=(ok,txt)=>{
+  if(!(key in st.ans))st.ans[key]={ok,txt};else if(txt!==undefined)st.ans[key].txt=txt;
+  save();score();renderList();
+  const first=st.ans[key];
+  fb.className='fb on '+(q.t==='open'?'':(ok?'ok':'no'));
+  fb.innerHTML=(q.t==='open'?'<strong>Örnek cevap</strong>':`<strong>${ok?'Doğru!':(q.t==='order'?'Sıralama hatalı. Doğru sıra yukarıda.':'Yanlış. Doğru cevap yeşille işaretlendi.')}</strong>`)+esc(q.a)+(q.t!=='open'&&prev&&!first.ok&&ok?'<br><small>İlk cevabın puanlandı.</small>':'');
+  nx.style.display='';nx.focus();
+ };
+ if(q.t==='mc'){
+  opts.forEach(b=>b.onclick=()=>{
+   const x=+b.dataset.x,ok=x===q.d;
+   opts.forEach(o=>{o.disabled=true;if(+o.dataset.x===q.d)o.classList.add('ok')});
+   if(!ok)b.classList.add('no');
+   done(ok);
+  });
+ }else if(q.t==='order'){
+  let pick=[];const seq=$('seq');
+  const draw=()=>{seq.innerHTML=pick.map((x,n)=>`<div data-n="${n+1}">${esc(q.o[x])}</div>`).join('');opts.forEach(o=>o.classList.toggle('pk',pick.includes(+o.dataset.x)))};
+  opts.forEach(b=>b.onclick=()=>{const x=+b.dataset.x;if(pick.includes(x))return;pick.push(x);draw()});
+  $('aClr').onclick=()=>{pick=[];draw()};
+  $('aChk').onclick=()=>{
+   if(pick.length<q.o.length){fb.className='fb on no';fb.innerHTML='<strong>Önce bütün cümleleri sırala.</strong>';return}
+   const ok=pick.every((x,n)=>x===n);
+   pick=q.o.map((_,n)=>n);draw();opts.forEach(o=>o.disabled=true);
+   $('aChk').style.display='none';$('aClr').style.display='none';
+   done(ok);
+  };
+ }else{
+  $('aChk').onclick=()=>{$('aChk').style.display='none';done(true,$('txt').value)};
+ }
+ $('aRe').onclick=()=>$('bRe').onclick();
+ nx.onclick=()=>{
+  if(j+1<nq)return ask(j+1);
+  if(i<25){st.max=Math.max(st.max,i+1);load(i+1,true)}else finish();
+ };
+ const f=ov.querySelector('.opts button,textarea');if(f)f.focus({preventScroll:true});
+}
+
+function finish(){
+ asking=true;const {c,n}=score();
+ const cat={'Kunut 1':[0,0],'Kunut 2':[0,0],'Genel':[0,0]},miss=[];
+ for(const k of graded){const [i,j]=k.split('-').map(Number),q=S[i].q[j],nm={K1:'Kunut 1',K2:'Kunut 2',G:'Genel'}[q.k];cat[nm][1]++;if(st.ans[k]&&st.ans[k].ok)cat[nm][0]++;else miss.push(`Sahne ${i+1}: ${q.kav}`)}
+ ov.innerHTML=`<div class="card big"><div class="tag" style="justify-content:center"><span>Tebrikler, yolculuğu tamamladın</span></div>
+  <div class="n">${c} / ${graded.length}</div><h2>${c>=graded.length*.85?'Kandilin ışığı sende!':c>=graded.length*.6?'Güzel bir yolculuk':'Bir kez daha izlemeye değer'}</h2>
+  <div class="rows">${Object.entries(cat).map(([k,[a,b]])=>`<div><span>${k}</span><s><i style="width:${b?a/b*100:0}%"></i></s><span>${a}/${b}</span></div>`).join('')}</div>
+  ${miss.length?`<div class="miss"><strong>Tekrar gözden geçir:</strong> ${esc(miss.join(' · '))}</div>`:''}
+  <div class="act" style="justify-content:center"><button type="button" class="g" id="fBack">Son sahneye dön</button><button type="button" id="fNew">Baştan başla</button></div></div>`;
+ ov.className='ov on';
+ $('fNew').onclick=()=>{st={cur:0,max:0,ans:{}};save();score();load(0,true)};
+ $('fBack').onclick=()=>{ov.className='ov';asking=false};
+}
+
+// açılış ekranı
+score();load(st.cur,false);
+ov.innerHTML=`<div class="card big"><h2>Etkileşimli videoya hoş geldin</h2>
+ <p>Önce kısa bir giriş videosu açılacak, ardından yolculuk başlayacak. 26 sahnelik bu yolculukta her sahne bittiğinde video durur ve Kunut 1 ile Kunut 2 dualarıyla ilgili bir soru gelir. Cevapla, açıklamayı oku, sonra devam et.</p>
+ <div class="act" style="justify-content:center">${st.cur||Object.keys(st.ans).length?'<button type="button" class="g" id="oNew">Baştan başla</button><button type="button" id="oGo">Kaldığın yerden devam et</button>':'<button type="button" id="oGo">Başla</button>'}</div></div>`;
+ov.className='ov on';asking=true;
+$('oGo').onclick=playIntro;
+if($('oNew'))$('oNew').onclick=()=>{st={cur:0,max:0,ans:{}};save();score();playIntro()};
+}
+</script>
+</body>
+</html>
